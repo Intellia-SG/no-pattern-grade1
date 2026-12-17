@@ -5,6 +5,8 @@ import { LilyPadBridge, ShapePatterns, RocketLaunch, KangarooHops, FlowerGarden,
 // Using simple emojis since lucide-react might not perfectly match the new CSS class styles.
 // But we can still import them if we want. We'll use emojis to match the reference repo's vibe exactly.
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const PHASES = ["welcome", "wonder", "story", "simulate", "practice", "reflect"];
 
 export default function App() {
@@ -14,7 +16,7 @@ export default function App() {
   const audioRef = useRef(null);
 
   useEffect(() => {
-    const imagesToPreload = ["/story_bg.png", "/story_slide2.png", "/story_slide3.png"];
+    const imagesToPreload = [`${BASE}/story_bg.png`, `${BASE}/story_slide2.png`, `${BASE}/story_slide3.png`];
     imagesToPreload.forEach(src => {
       const img = new Image();
       img.src = src;
@@ -22,7 +24,7 @@ export default function App() {
 
     const audiosToPreload = ["welcome", "wonder", "story1", "story2", "story3", "story4", "station0", "station1", "station2", "station3", "station4", "station5", "station6", "station7", "feedback_correct", "feedback_wrong", "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "reflect"];
     audiosToPreload.forEach(key => {
-      const a = new Audio(`/audio/${key}.mp3`);
+      const a = new Audio(`${BASE}/audio/${key}.mp3`);
       a.preload = "auto";
     });
   }, []);
@@ -33,7 +35,7 @@ export default function App() {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
-    audioRef.current = new Audio(`/audio/${fileKey}.mp3`);
+    audioRef.current = new Audio(`${BASE}/audio/${fileKey}.mp3`);
     if (fileKey.includes("story")) {
       audioRef.current.playbackRate = 0.85; // Removed Wonder from slow down
     }
@@ -43,7 +45,7 @@ export default function App() {
   const playFeedback = (type) => {
     if (!audioEnabled) return;
     stopAudio();
-    audioRef.current = new Audio(`/audio/feedback_${type}.mp3`);
+    audioRef.current = new Audio(`${BASE}/audio/feedback_${type}.mp3`);
     audioRef.current.play().catch(e => console.log('Audio play blocked:', e));
   };
 
@@ -301,22 +303,22 @@ function StoryPhase({ onNext, playAudio, stopAudio, audioEnabled }) {
     { 
       text: "Detective Leo needed to cross the Magic River, but the bridge was broken! He had to use the floating lily pads.", 
       audio: "story1",
-      image: "/story_bg.png"
+      image: `${BASE}/story_bg.png`
     },
     { 
       text: "The first lily pad had a '5' painted on it. The next one had a '10'.", 
       audio: "story2",
-      image: "/story_slide2.png"
+      image: `${BASE}/story_slide2.png`
     },
     { 
       text: "I see a pattern! said Leo. The numbers are growing by 5 every time. The rule is +5!", 
       audio: "story3",
-      image: "/story_slide3.png"
+      image: `${BASE}/story_slide3.png`
     },
     { 
       text: "Following the +5 rule, he safely hopped to 15, then 20, and reached the other side. Patterns help us predict what comes next!", 
       audio: "story4",
-      image: "/story_slide3.png"
+      image: `${BASE}/story_slide3.png`
     }
   ];
 
